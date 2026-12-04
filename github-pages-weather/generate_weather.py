@@ -1,7 +1,7 @@
 import io
 import json
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -87,7 +87,7 @@ def main():
     img = Image.new("1", (W, H), 1)
     draw = ImageDraw.Draw(img)
 
-    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    now = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     draw.text((60, 30), "双城市天气", font=font(62, True), fill=0)
     draw.text((930, 50), now, font=font(34), fill=0)
 
